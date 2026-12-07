@@ -17,26 +17,7 @@ body {
   width: 100%;
   max-width: 600px;
   margin: 0 auto;
-  padding: 0 1rem;
-}
-
-.site-header {
-  padding: 2rem 0 1.25rem;
-}
-
-.eyebrow {
-  margin: 0 0 0.25rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #225444;
-}
-
-h1 {
-  margin: 0;
-  font-size: 1.75rem;
-  line-height: 1.2;
+  padding: 2rem 1rem;
 }
 
 .card {
@@ -46,9 +27,10 @@ h1 {
   padding: 1.5rem;
 }
 
-.card h2 {
+.card h1 {
   margin: 0 0 1.25rem;
-  font-size: 1.2rem;
+  font-size: 1.35rem;
+  line-height: 1.25;
 }
 
 .field {
@@ -242,16 +224,9 @@ button:focus-visible {
   word-break: break-word;
 }
 
-.site-footer {
-  padding: 1.5rem 0 2rem;
-  font-size: 0.875rem;
-  color: #59626b;
-  text-align: center;
-}
-
 @media (max-width: 560px) {
-  .site-header {
-    padding: 1.5rem 0 1rem;
+  .container {
+    padding: 1.25rem 1rem;
   }
 
   .card {
