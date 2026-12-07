@@ -1,5 +1,9 @@
 const form = document.getElementById("request-form");
 const feedback = document.getElementById("feedback");
+const modal = document.getElementById("confirm-modal");
+const modalIntro = document.getElementById("modal-intro");
+const modalSummary = document.getElementById("modal-summary");
+const closeModalBtn = document.getElementById("close-modal");
 
 function toMinutes(time) {
   const [hours, minutes] = time.split(":").map(Number);
@@ -15,23 +19,18 @@ function formatTime(time) {
 
 function showError(message) {
   feedback.hidden = false;
-  feedback.className = "feedback error";
   feedback.textContent = message;
 }
 
-function showConfirmation(data) {
-  feedback.hidden = false;
-  feedback.className = "feedback success";
-  feedback.innerHTML = "";
+function hideError() {
+  feedback.hidden = true;
+  feedback.textContent = "";
+}
 
-  const heading = document.createElement("h2");
-  heading.textContent = "Study Room Request Confirmed";
-
-  const intro = document.createElement("p");
-  intro.textContent = `Thank you, ${data.fullName}. Your reservation details are listed below:`;
-
-  const list = document.createElement("dl");
-  list.className = "summary-list";
+function openModal(data) {
+  hideError();
+  modalIntro.textContent = `Thank you, ${data.fullName}. Your reservation details are listed below:`;
+  modalSummary.innerHTML = "";
 
   const items = [
     ["Room", data.room],
@@ -46,11 +45,32 @@ function showConfirmation(data) {
     dt.textContent = label;
     const dd = document.createElement("dd");
     dd.textContent = value;
-    list.append(dt, dd);
+    modalSummary.append(dt, dd);
   }
 
-  feedback.append(heading, intro, list);
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  closeModalBtn.focus();
 }
+
+function closeModal() {
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+closeModalBtn.addEventListener("click", closeModal);
+
+modal.addEventListener("click", (event) => {
+  if (event.target === modal) {
+    closeModal();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && modal.classList.contains("open")) {
+    closeModal();
+  }
+});
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -82,5 +102,5 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  showConfirmation({ room, fullName, email, date, startTime, endTime, purpose });
+  openModal({ room, fullName, email, date, startTime, endTime, purpose });
 });

@@ -12,9 +12,6 @@
     <div class="container">
       <p class="eyebrow">Campus Library Services</p>
       <h1>Library Study Room Request</h1>
-      <p class="intro">
-        Select a study room and enter your session details below. Rooms can be reserved for up to 3 hours per request.
-      </p>
     </div>
   </header>
 
@@ -82,12 +79,21 @@
       </form>
     </section>
 
-    <section id="feedback" class="feedback" aria-live="polite" hidden></section>
+    <section id="feedback" class="feedback error" aria-live="polite" hidden></section>
   </main>
+
+  <div id="confirm-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-box">
+      <h2 id="modal-title">Study Room Request Confirmed</h2>
+      <p id="modal-intro"></p>
+      <dl id="modal-summary" class="summary-list"></dl>
+      <button type="button" id="close-modal" class="close-btn">Done</button>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container">
-      <p>Campus Library Study Rooms · Open 8:00 AM – 8:00 PM</p>
+      <p>Campus Library Study Rooms</p>
     </div>
   </footer>
 </body>
