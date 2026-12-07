@@ -27,10 +27,35 @@ body {
   padding: 1.5rem;
 }
 
-.card h1 {
-  margin: 0 0 1.25rem;
+.card-header {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid #ece8e0;
+}
+
+.card-header h1 {
+  margin: 0 0 0.25rem;
   font-size: 1.35rem;
   line-height: 1.25;
+}
+
+.card-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #59626b;
+}
+
+.card-footer {
+  margin-top: 1.15rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #ece8e0;
+  text-align: center;
+  font-size: 0.82rem;
+  color: #6b747e;
+}
+
+.card-footer p {
+  margin: 0;
 }
 
 .field {

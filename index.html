@@ -10,7 +10,10 @@
 <body>
   <main class="container">
     <section class="card" aria-labelledby="form-heading">
-      <h1 id="form-heading">Reservation Details</h1>
+      <header class="card-header">
+        <h1 id="form-heading">Study Room Request</h1>
+        <p class="card-note">Pick a room and time slot below (up to 3 hours per booking).</p>
+      </header>
 
       <form id="request-form">
         <div class="field">
@@ -70,6 +73,10 @@
 
         <button type="submit" class="submit-btn">Reserve Study Room</button>
       </form>
+
+      <footer class="card-footer">
+        <p>Campus Library · Study Room Booking</p>
+      </footer>
     </section>
 
     <section id="feedback" class="feedback error" aria-live="polite" hidden></section>
